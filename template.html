@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171321">
+    <meta name="color-scheme" content="dark">
+    <title>{{ title }} - {{ site_name }}</title>
+    <style>
+        html, body {
+            background-color: #171321 !important;
+            color: #d4d4d8;
+        }
+    </style>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+    <!-- ================================================================
+         Site Header
+         ================================================================ -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <!-- Top row: logo + mobile toggle -->
+            <div class="header-top">
+                <a href="/index.html" class="site-logo" aria-label="{{ site_name }} home">
+                    <svg class="logo-icon" viewBox="0 0 32 32" width="36" height="36"
+                         aria-hidden="true">
+                        <rect width="32" height="32" rx="6" fill="#E24329"/>
+                        <text x="16" y="22" text-anchor="middle" fill="white"
+                              font-size="18" font-weight="bold"
+                              font-family="sans-serif">S4</text>
+                    </svg>
+                    <span class="logo-text">{{ site_name }}</span>
+                </a>
+
+                <div class="header-search" id="headerSearch">
+                    <div class="search-input-wrap">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                        <input type="search" class="search-input" id="searchInput"
+                               placeholder="Поиск по документации..." autocomplete="off"
+                               aria-label="Поиск по документации">
+                        <kbd class="search-kbd">/</kbd>
+                    </div>
+                    <div class="search-results" id="searchResults" hidden></div>
+                </div>
+
+                <div class="header-links">
+                    {% if site_url %}
+                    <a href="{{ site_url }}" class="header-icon-link" aria-label="Website" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                    {% if github_url %}
+                    <a href="{{ github_url }}" class="header-icon-link" aria-label="GitHub" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </div>
+
+                <button class="sidebar-toggle" id="sidebarToggle"
+                        aria-label="Toggle navigation" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor"
+                              stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Bottom row: section tabs -->
+            <nav class="header-nav" aria-label="Main sections">
+                <ul class="header-tabs">
+                    {{ tabs }}
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ================================================================
+         Main Layout (sidebar + content)
+         ================================================================ -->
+    <div class="site-layout">
+
+        <!-- Sidebar navigation -->
+        <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+            <nav class="sidebar-nav">
+                {{ navigation }}
+            </nav>
+        </aside>
+
+        <!-- Page content -->
+        <main class="main-content">
+            <div class="content-area">
+
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    {{ breadcrumbs }}
+                </nav>
+
+                <!-- Article body -->
+                <article class="doc-content">
+                    <h1>{{ title }}</h1>
+                    {{ content }}
+                    {{ children_cards }}
+                </article>
+
+                <!-- Feedback -->
+                <div class="page-feedback">
+                    <div class="feedback-inner">
+                        <span class="feedback-label">Was this page helpful?</span>
+                        <button class="btn-feedback" aria-label="Yes, this page was helpful">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M5 14H3a1 1 0 01-1-1V8a1 1 0 011-1h2m0
+                                         7V7m0 7h5.2a2 2 0 001.96-1.61l.8-4A2 2
+                                         0 0011 6H9V3.5A1.5 1.5 0 007.5 2L5 7"
+                                      stroke="currentColor" stroke-width="1.2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Yes
+                        </button>
+                        <button class="btn-feedback" aria-label="No, this page was not helpful">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M11 2h2a1 1 0 011 1v5a1 1 0 01-1 1h-2m0
+                                         -7v7m0-7H5.8a2 2 0 00-1.96 1.61l-.8 4A2
+                                         2 0 005 12h2v2.5A1.5 1.5 0 008.5 16L11 9"
+                                      stroke="currentColor" stroke-width="1.2"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            No
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prev/Next navigation -->
+                {% if prev_page or next_page %}
+                <nav class="page-nav" aria-label="Page navigation">
+                    {% if prev_page %}
+                    <a href="/{{ prev_page.url }}" class="page-nav-link prev">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                        <div class="page-nav-text">
+                            <span class="page-nav-label">Предыдущая</span>
+                            <span class="page-nav-title">{{ prev_page.title }}</span>
+                        </div>
+                    </a>
+                    {% endif %}
+                    {% if next_page %}
+                    <a href="/{{ next_page.url }}" class="page-nav-link next">
+                        <div class="page-nav-text">
+                            <span class="page-nav-label">Следующая</span>
+                            <span class="page-nav-title">{{ next_page.title }}</span>
+                        </div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+
+            </div>
+
+            {% if toc %}
+            <aside class="toc-sidebar" id="tocSidebar">
+                <nav class="toc-nav" aria-label="На этой странице">
+                    <h4 class="toc-heading">На этой странице</h4>
+                    {{ toc }}
+                </nav>
+            </aside>
+            {% endif %}
+
+        </main>
+    </div>
+
+    <!-- ================================================================
+         Site Footer
+         ================================================================ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <!-- Brand column -->
+            <div class="footer-brand">
+                <a href="/index.html" class="footer-logo">
+                    <svg class="logo-icon" viewBox="0 0 32 32" width="24" height="24"
+                         aria-hidden="true">
+                        <rect width="32" height="32" rx="6" fill="#E24329"/>
+                        <text x="16" y="22" text-anchor="middle" fill="white"
+                              font-size="18" font-weight="bold"
+                              font-family="sans-serif">S4</text>
+                    </svg>
+                    <span>{{ site_name }}</span>
+                </a>
+            </div>
+
+            <!-- Link columns -->
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="/index.html">About S4Core</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Help &amp; Community</h3>
+                <ul>
+                    <li><a href="/index.html">Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        /* Sidebar toggle */
+        document.getElementById('sidebarToggle').addEventListener('click', function () {
+            var sidebar = document.getElementById('sidebar');
+            var isOpen  = sidebar.classList.toggle('open');
+            this.setAttribute('aria-expanded', isOpen);
+        });
+
+        /* Documentation search */
+        (function () {
+            var input   = document.getElementById('searchInput');
+            var results = document.getElementById('searchResults');
+            var kbd     = document.querySelector('.search-kbd');
+            var index   = null;
+            var focusedIdx = -1;
+            var timer   = null;
+
+            function loadIndex(cb) {
+                if (index) return cb();
+                fetch('/search-index.json')
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) { index = data; cb(); })
+                    .catch(function () { index = []; cb(); });
+            }
+
+            function escapeHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function highlightText(text, query) {
+                var terms = query.trim().split(/\s+/).filter(Boolean);
+                if (!terms.length) return escapeHtml(text);
+                var escaped = terms.map(function (t) {
+                    return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                });
+                var re = new RegExp(escaped.join('|'), 'gi');
+                var out = '', last = 0, m;
+                while ((m = re.exec(text)) !== null) {
+                    out += escapeHtml(text.slice(last, m.index));
+                    out += '<mark>' + escapeHtml(m[0]) + '</mark>';
+                    last = m.index + m[0].length;
+                }
+                out += escapeHtml(text.slice(last));
+                return out;
+            }
+
+            function getSnippet(content, query) {
+                var terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+                var lower = content.toLowerCase();
+                var pos = -1;
+                for (var i = 0; i < terms.length; i++) {
+                    pos = lower.indexOf(terms[i]);
+                    if (pos !== -1) break;
+                }
+                if (pos === -1) pos = 0;
+                var start = Math.max(0, pos - 60);
+                var end   = Math.min(content.length, pos + 120);
+                var snippet = content.slice(start, end);
+                if (start > 0) snippet = '\u2026' + snippet;
+                if (end < content.length) snippet += '\u2026';
+                return snippet;
+            }
+
+            function doSearch(query) {
+                var terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+                if (!terms.length) return [];
+                var scored = [];
+                for (var i = 0; i < index.length; i++) {
+                    var item = index[i];
+                    var tl = item.title.toLowerCase();
+                    var dl = item.description.toLowerCase();
+                    var cl = item.content.toLowerCase();
+                    var score = 0, ok = true;
+                    for (var t = 0; t < terms.length; t++) {
+                        var w = terms[t];
+                        var inT = tl.indexOf(w) !== -1;
+                        var inD = dl.indexOf(w) !== -1;
+                        var inC = cl.indexOf(w) !== -1;
+                        if (!inT && !inD && !inC) { ok = false; break; }
+                        if (inT) score += 10;
+                        if (inD) score += 5;
+                        if (inC) score += 1;
+                    }
+                    if (ok && score > 0) scored.push({ item: item, score: score });
+                }
+                scored.sort(function (a, b) { return b.score - a.score; });
+                return scored.slice(0, 8).map(function (s) { return s.item; });
+            }
+
+            function render(items, query) {
+                focusedIdx = -1;
+                if (!items.length) {
+                    results.innerHTML = '<div class="search-no-results">Ничего не найдено</div>';
+                    results.hidden = false;
+                    return;
+                }
+                var html = '';
+                for (var i = 0; i < items.length; i++) {
+                    var r = items[i];
+                    var snippet = getSnippet(r.content, query);
+                    html += '<a href="' + escapeHtml(r.url) + '" class="search-result-item" data-idx="' + i + '">'
+                        + '<div class="search-result-title">' + highlightText(r.title, query) + '</div>'
+                        + '<div class="search-result-snippet">' + highlightText(snippet, query) + '</div>'
+                        + '</a>';
+                }
+                results.innerHTML = html;
+                results.hidden = false;
+            }
+
+            function closeResults() { results.hidden = true; focusedIdx = -1; }
+
+            function updateFocus() {
+                var items = results.querySelectorAll('.search-result-item');
+                for (var i = 0; i < items.length; i++) {
+                    items[i].classList.toggle('focused', i === focusedIdx);
+                }
+                if (focusedIdx >= 0 && items[focusedIdx]) {
+                    items[focusedIdx].scrollIntoView({ block: 'nearest' });
+                }
+            }
+
+            input.addEventListener('input', function () {
+                var q = this.value;
+                clearTimeout(timer);
+                if (!q.trim()) { closeResults(); return; }
+                timer = setTimeout(function () {
+                    loadIndex(function () { render(doSearch(q), q); });
+                }, 150);
+            });
+
+            input.addEventListener('focus', function () {
+                if (kbd) kbd.style.display = 'none';
+                if (this.value.trim()) {
+                    loadIndex(function () { render(doSearch(input.value), input.value); });
+                }
+            });
+
+            input.addEventListener('blur', function () {
+                if (kbd) kbd.style.display = '';
+                setTimeout(closeResults, 200);
+            });
+
+            input.addEventListener('keydown', function (e) {
+                var items = results.querySelectorAll('.search-result-item');
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    focusedIdx = Math.min(focusedIdx + 1, items.length - 1);
+                    updateFocus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    focusedIdx = Math.max(focusedIdx - 1, -1);
+                    updateFocus();
+                } else if (e.key === 'Enter' && focusedIdx >= 0 && items[focusedIdx]) {
+                    e.preventDefault();
+                    items[focusedIdx].click();
+                } else if (e.key === 'Escape') {
+                    closeResults();
+                    input.blur();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === '/' && document.activeElement !== input
+                    && document.activeElement.tagName !== 'INPUT'
+                    && document.activeElement.tagName !== 'TEXTAREA'
+                    && document.activeElement.tagName !== 'SELECT') {
+                    e.preventDefault();
+                    input.focus();
+                }
+            });
+        })();
+
+        /* TOC active heading tracking */
+        (function () {
+            var toc = document.getElementById('tocSidebar');
+            if (!toc) return;
+            var links = toc.querySelectorAll('a');
+            if (!links.length) return;
+
+            var headings = [];
+            for (var i = 0; i < links.length; i++) {
+                var id = links[i].getAttribute('href').slice(1);
+                var el = document.getElementById(id);
+                if (el) headings.push({ el: el, link: links[i] });
+            }
+            if (!headings.length) return;
+
+            function update() {
+                var scrollY = window.scrollY + 124;
+                var active = null;
+                for (var i = 0; i < headings.length; i++) {
+                    if (headings[i].el.offsetTop <= scrollY) active = headings[i];
+                }
+                for (var i = 0; i < links.length; i++) links[i].classList.remove('active');
+                if (active) active.link.classList.add('active');
+            }
+
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+
+        /* Syntax highlighting */
+        (function () {
+            var script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+            script.onload = function () {
+                hljs.highlightAll();
+            };
+            document.head.appendChild(script);
+        })();
+
+        /* Copy code button */
+        (function () {
+            function copyToClipboard(text, onSuccess) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(onSuccess).catch(function() {
+                        fallbackCopy(text, onSuccess);
+                    });
+                } else {
+                    fallbackCopy(text, onSuccess);
+                }
+            }
+
+            function fallbackCopy(text, onSuccess) {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    onSuccess();
+                } catch (e) {}
+                document.body.removeChild(textarea);
+            }
+
+            var pres = document.querySelectorAll('pre');
+            pres.forEach(function (pre) {
+                var wrapper = document.createElement('div');
+                wrapper.className = 'code-block';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                var btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.type = 'button';
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span>';
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var code = pre.querySelector('code');
+                    var text = code ? code.textContent : pre.textContent;
+                    copyToClipboard(text, function () {
+                        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Copied!</span>';
+                        btn.classList.add('copied');
+                        setTimeout(function () {
+                            btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span>';
+                            btn.classList.remove('copied');
+                        }, 2000);
+                    });
+                });
+                wrapper.appendChild(btn);
+            });
+        })();
+
+        /* Anchor links on headings */
+        (function () {
+            var headings = document.querySelectorAll('.doc-content h2[id], .doc-content h3[id]');
+            headings.forEach(function (h) {
+                var link = document.createElement('a');
+                link.className = 'heading-anchor';
+                link.href = '#' + h.id;
+                link.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>';
+                link.title = 'Copy link to section';
+                link.addEventListener('click', function (e) {
+                    navigator.clipboard.writeText(window.location.origin + window.location.pathname + '#' + h.id);
+                });
+                h.appendChild(link);
+            });
+        })();
+    </script>
+
+</body>
+</html>
